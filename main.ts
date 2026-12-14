@@ -1,17 +1,13 @@
-// The Product Photo Prompt Formula — make.fun entry.
-// Writes one reusable fill-in prompt formula + one filled example to
-// /output/entry.txt (1-780 chars, under 120 words). Node stdlib only.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry = [
-  "FORMULA: \"[PRODUCT: material, colour, size] on [SURFACE], seamless [BACKGROUND: colour/gradient], lit by [LIGHT: large softbox 45° left, weak fill right, rim light behind], shot [ANGLE: 3/4 front, eye-level] on [LENS: 85mm, f/8], [STYLE: clean e-commerce], tack-sharp label, true colour, one soft shadow, product fills 80% of a square frame; no hands, props, text or reflections.\"",
-  "EXAMPLE: \"Matte sage ceramic mug, 350ml, on pale oak, seamless warm-cream background, large softbox 45° left, weak fill right, rim light behind, 3/4 front eye-level, 85mm f/8, clean e-commerce style, tack-sharp glaze, true colour, one soft shadow, fills 80% of square frame; no hands, props, text or reflections.\"",
-  "RULE: swap only bracketed slots; fixed light/lens/shadow keeps listings matching.",
-].join("\n");
+  "FORMULA: '[Product + finish], on [background + one prop], lit by [lighting: source, direction, soft/hard], shot from [camera angle] on [lens], [style], sharp label, true colors, one soft shadow, no hands, no added text, square crop, empty space top-left for a headline.'",
+  "EXAMPLE: 'Matte black earbuds case, lid ajar with both buds visible, on wet slate beside one eucalyptus leaf, soft window light raking in from the left, 45 degrees above on an 85mm lens, minimal premium ad, crisp logo, droplets catching the light, square crop.'",
+  "REUSE: swap only the bracketed slots; keep the fixed tail so every shot matches.",
+].join(" ");
 
-const outDir = process.env.OUTPUT_DIR ?? "/output";
+const outDir = process.env.OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), entry + "\n", "utf8");
 console.log(entry);
-console.log(`chars=${entry.length} words=${entry.split(/\s+/).length}`);
